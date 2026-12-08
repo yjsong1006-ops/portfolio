@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>송연지 | 기업 교육 기획 · 리더십 교육 · 조직문화</title>
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --surface: #F5F1E9;
+      --surface-card: #FFFFFF;
+      --ink: #1B1A17;
+      --ink-muted: #5C584F;
+      --ink-subtle: #8A8478;
+      --accent: #6F5B3E;
+      --accent-soft: #EFEAE0;
+      --border: #E5DFD3;
+      --border-strong: #D0C7B6;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      --max-w: 840px;
+      --radius: 8px;
+      --transition-fast: 0.22s ease;
+      --transition-smooth: 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-fast);
+    }
+
+    a:hover, a:focus-visible {
+      border-bottom-color: var(--accent);
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      max-width: 64ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 20px 18px;
+    }
+
+    .metric-value {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-value .unit {
+      font-size: 0.65em;
+      font-weight: 600;
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .metric-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 32px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 12px 18px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color var(--transition-fast);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    .tab-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .print-only-heading {
+      display: none;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-prose p {
+      font-size: 0.96875rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .about-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-aside {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .aside-group-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .aside-group-body {
+      font-size: 0.875rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Career Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-period {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .timeline-role-group {
+      margin-top: 10px;
+      margin-left: 10px;
+    }
+
+    .timeline-role-group + .timeline-role-group {
+      margin-top: 14px;
+    }
+
+    .timeline-role-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9125rem;
+      color: var(--ink-muted);
+    }
+
+    .timeline-bullets li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .timeline-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .timeline-subhead {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .timeline-intern {
+      gap: 16px;
+    }
+
+    .timeline-intern .timeline-org {
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .timeline-note {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Competencies */
+    .competency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .competency-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      /* 카드 높이가 늘어나도 남는 공간은 태그가 아니라 빈 공간으로 남긴다 */
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .competency-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .competency-desc {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .tag {
+      /* 줄바꿈된 태그 높이에 맞춰 늘어나지 않고 자기 글자 높이만 갖는다 */
+      align-self: flex-start;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    /* Projects Accordion */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition-fast);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-trigger {
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-title-wrap {
+      flex: 1;
+    }
+
+    .project-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      display: block;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .project-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--accent);
+      margin-top: 2px;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .project-trigger[aria-expanded="true"] .project-icon {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .project-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--transition-smooth);
+    }
+
+    .project-card.is-open .project-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .project-collapse-inner {
+      overflow: hidden;
+    }
+
+    .project-body {
+      padding: 18px 24px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .project-detail-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      font-size: 0.9375rem;
+    }
+
+    .detail-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .detail-text {
+      color: var(--ink);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Contact & Footer */
+    .contact-section {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .contact-email {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+    }
+
+    .btn-print {
+      display: inline-block;
+      border-bottom: none;
+      padding: 11px 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--bg);
+      background-color: var(--accent);
+      border-radius: var(--radius);
+      transition: opacity var(--transition-fast);
+    }
+
+    .btn-print:hover {
+      opacity: 0.88;
+      border-bottom: none;
+    }
+
+    /* Responsive (Mobile <= 640px, verified for 390px) */
+    @media (max-width: 640px) {
+      .container {
+        padding: 40px 18px 56px;
+      }
+
+      .hero {
+        padding-bottom: 32px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .metric-card {
+        padding: 14px 10px;
+      }
+
+      .metric-value {
+        font-size: 1.125rem;
+      }
+
+      .metric-label {
+        font-size: 0.72rem;
+        line-height: 1.35;
+      }
+
+      .tabs-nav {
+        gap: 0;
+        justify-content: space-between;
+        margin-top: 24px;
+        margin-bottom: 28px;
+      }
+
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 4px;
+        font-size: 0.875rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .project-trigger {
+        padding: 18px 16px;
+      }
+
+      .project-body {
+        padding: 16px 16px 20px;
+      }
+
+      .project-detail-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .competency-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-section {
+        margin-top: 48px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-print {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* Print CSS */
+    @media print {
+      @page {
+        margin: 15mm 16mm 18mm;
+        @bottom-center {
+          content: counter(page) " / " counter(pages);
+          font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+          font-size: 8.5pt;
+          color: #8A8478;
+        }
+      }
+
+      body {
+        background-color: #FFFFFF;
+        color: #1B1A17;
+      }
+
+      strong {
+        font-weight: 700 !important;
+        color: #1B1A17 !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .hero {
+        padding-bottom: 24px !important;
+        break-after: avoid;
+      }
+
+      .hero-summary {
+        margin-bottom: 22px !important;
+      }
+
+      .tabs-nav,
+      .btn-print,
+      .project-icon {
+        display: none !important;
+      }
+
+      .tab-panel {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 20px;
+      }
+
+      .about-prose p {
+        font-size: 0.875rem !important;
+        line-height: 1.58 !important;
+        margin-bottom: 12px !important;
+      }
+
+      .print-only-heading {
+        display: block;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        color: var(--accent);
+        border-bottom: 1px solid var(--border-strong);
+        padding-bottom: 6px;
+        margin-bottom: 14px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      #panel-career,
+      #panel-competencies,
+      #panel-projects {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      #panel-career .timeline {
+        gap: 16px !important;
+      }
+
+      #panel-career .timeline-org {
+        font-size: 1rem !important;
+        margin-bottom: 4px !important;
+      }
+
+      #panel-career .timeline-role-title {
+        font-size: 0.875rem !important;
+        margin-bottom: 3px !important;
+      }
+
+      #panel-career .timeline-bullets {
+        font-size: 0.825rem !important;
+        line-height: 1.45 !important;
+        gap: 2px !important;
+      }
+
+      #panel-career .timeline-subhead {
+        margin-top: 16px !important;
+        margin-bottom: 10px !important;
+      }
+
+      #panel-career .timeline-intern {
+        gap: 10px !important;
+      }
+
+      #panel-competencies .competency-grid {
+        gap: 18px !important;
+        margin-top: 8px !important;
+      }
+
+      .project-list {
+        display: block !important;
+      }
+
+      .project-card {
+        display: block !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border-color: var(--border-strong);
+        margin-bottom: 18px !important;
+      }
+
+      .project-collapse {
+        display: block !important;
+        grid-template-rows: none !important;
+        height: auto !important;
+      }
+
+      .project-collapse-inner {
+        display: block !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      .project-trigger {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10px 14px 8px !important;
+        margin: 0 !important;
+        line-height: 1.2 !important;
+      }
+
+      .project-title-wrap {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .project-kicker {
+        margin-bottom: 2px !important;
+        line-height: 1.2 !important;
+      }
+
+      .project-body {
+        padding: 8px 14px 10px !important;
+      }
+
+      .project-title {
+        font-size: 0.9375rem !important;
+        line-height: 1.35 !important;
+      }
+
+      .project-detail-list {
+        gap: 5px !important;
+        margin-bottom: 8px !important;
+      }
+
+      .project-detail-item {
+        font-size: 0.8125rem !important;
+        line-height: 1.45 !important;
+      }
+
+      .badge {
+        font-size: 0.72rem !important;
+        padding: 2px 8px !important;
+      }
+
+      .competency-card,
+      .metric-card,
+      .about-aside {
+        break-inside: avoid;
+      }
+
+      .contact-section {
+        margin-top: 24px !important;
+        padding-top: 18px !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- 1. 히어로 -->
+    <header class="hero">
+      <p class="hero-eyebrow">기업 교육 기획 · 리더십 교육 · 조직문화</p>
+      <h1 class="hero-name">송연지</h1>
+      <p class="hero-summary">
+        기업 맞춤형 <strong>임원·핵심인재 교육</strong>(7년+)과 <strong>사내 HRD</strong>(약 5년) 경험을 바탕으로, 현업의 반복되는 업무 문제를 데이터로 짚어내고 교육과 업무 방식 개선으로 해결해 온 HRD 기획자입니다.
+      </p>
+
+      <div class="hero-metrics" aria-label="핵심 성과 지표">
+        <div class="metric-card">
+          <div class="metric-value">
+            <span class="count-up" data-target="12" data-decimals="0">0</span><span class="unit">년+</span>
+          </div>
+          <div class="metric-label">기업 교육·HRD 경력</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">
+            <span class="count-up" data-target="9.5" data-decimals="1">0.0</span><span class="unit">/10</span>
+          </div>
+          <div class="metric-label">담당 과정 만족도 6년 연속</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">
+            <span class="count-up" data-target="77.7" data-decimals="1">0.0</span><span class="unit">%</span>
+          </div>
+          <div class="metric-label">온보딩 설문 (소통 수월 77.7% · 업무 이해 65%)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 탭 내비게이션 (소개 · 경력 · 역량 · 프로젝트) -->
+    <nav class="tabs-nav" role="tablist" aria-label="포트폴리오 섹션">
+      <button class="tab-btn" role="tab" id="tab-about" aria-selected="true" aria-controls="panel-about">소개</button>
+      <button class="tab-btn" role="tab" id="tab-career" aria-selected="false" aria-controls="panel-career" tabindex="-1">경력</button>
+      <button class="tab-btn" role="tab" id="tab-competencies" aria-selected="false" aria-controls="panel-competencies" tabindex="-1">역량</button>
+      <button class="tab-btn" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" tabindex="-1">프로젝트</button>
+    </nav>
+
+    <!-- 2. 소개 -->
+    <section class="tab-panel is-active is-visible" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+      <h2 class="print-only-heading">소개</h2>
+      <div class="about-grid">
+        <div class="about-prose">
+          <p>
+            서울과학종합대학원(aSSIST)에서 7년 3개월간 KB금융, LG전자, 현대중공업 등 기업 맞춤형 <strong>임원·핵심인재 과정</strong>과 DT(파이썬·머신러닝·AI) 교육을 기획·운영했습니다.<br />
+            그 결과, <strong>6년 연속 만족도 9.5/10</strong>, 주요 고객사 3년 이상 단독 계약 수주라는 성과를 이룰 수 있었습니다.
+          </p>
+          <p>
+            지평주조에서 인사총무팀에 입사해 교육, 채용, 급여 등 HR 전반을 담당했습니다.<br />
+            이후 기획팀으로 옮기며 조직문화·사내 커뮤니케이션 개선과 전사 성과관리 제도(가중목) 안착을 이끌었습니다.
+          </p>
+          <p>
+            경력직 채용 환경에서 생긴 협업 단절 문제를 풀기 위해 실전 과제형 온보딩 <strong>'지평 CA'</strong>를 기획·운영했고, 직원들의 불편을 덜어주기 위해 회사 맞춤형 <strong>보고서 작성 GPTs 구축과 실습 교육</strong>을 이끌었습니다.
+          </p>
+          <p>
+            여기에 더해, SK AX에서 한국증권금융 차세대 시스템(AI) 전환 단기 프로젝트에 참여해, 현업 업무 프로세스를 분석하고 AI 도입을 위한 준비단계를 경험했습니다.<br />
+            교육 설계부터 현업 프로세스 진단, AI 도입 준비까지, 조직이 움직이는 방식을 다각도로 다뤄온 HRD 기획자입니다.
+          </p>
+        </div>
+
+        <aside class="about-aside" aria-label="주요 정보">
+          <div>
+            <div class="aside-group-title">주요 분야</div>
+            <div class="aside-group-body">
+              임원·핵심인재 교육, 실전형 온보딩, 조직문화, 성과관리(KPI·가중목), HR 운영
+            </div>
+          </div>
+          <div>
+            <div class="aside-group-title">학력 · 자격</div>
+            <div class="aside-group-body">
+              국민대학교 일반대학원 교육행정 및 평생교육 (석사)<br />
+              국민대학교 교육학·국어국문학 (학사)<br />
+              평생교육사 2급 · 정교사 2급(교육학·국어)
+            </div>
+          </div>
+          <div>
+            <div class="aside-group-title">연락</div>
+            <div class="aside-group-body">
+              <a href="mailto:yeonji.song@kakao.com">yeonji.song@kakao.com</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. 경력 -->
+    <section class="tab-panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career" hidden>
+      <h2 class="print-only-heading">경력</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-period">2026.06 – 2026.09 (단기 프로젝트)</div>
+          <h3 class="timeline-org">SK AX</h3>
+          <ul class="timeline-bullets">
+            <li>한국증권금융 차세대 시스템(AI) 전환 Pre-PI 프로젝트 참여. 부서별 현행 업무 프로세스·보고서 분석, 현업 인터뷰 및 AI 도입 요구사항 정의, 제안요청서(RFP) 작성.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">2021.09 – 2026.04</div>
+          <h3 class="timeline-org">지평주조</h3>
+          <div class="timeline-role-group">
+            <div class="timeline-role-title">↳ 기획팀 과장 (2024.04 – 2026.04)</div>
+            <ul class="timeline-bullets">
+              <li>조직문화·사내 커뮤니케이션 개선업무 수행</li>
+              <li>전사 성과관리 제도(가중목) 도입·운영</li>
+              <li>사내 문제 해결을 위한 프로젝트형 교육과정 <strong>'지평 CA'</strong> 기획·운영</li>
+              <li>사내 맞춤형 <strong>보고서 GPTs 구축·실습 교육</strong></li>
+            </ul>
+          </div>
+          <div class="timeline-role-group">
+            <div class="timeline-role-title">↳ 인사총무 대리 (2021.09 – 2024.04)</div>
+            <ul class="timeline-bullets">
+              <li><strong>사내 HRD</strong> 및 HR 운영 전반 담당</li>
+              <li>희소 직군(R&amp;D·마케팅/주류 제품기획) 직접 소싱, 채용 담당</li>
+              <li>외주 위탁 중이던 다사업장 급여·4대보험·세무 업무 사내 직접 운영 전환</li>
+              <li>사옥관리 등 총무 업무 수행</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">2014.05 – 2021.08</div>
+          <h3 class="timeline-org">서울과학종합대학원(aSSIST) · 비학위본부 대리</h3>
+          <ul class="timeline-bullets">
+            <li>기업 맞춤형 <strong>임원·핵심인재 및 DT 교육과정</strong> 기획·수주·운영.</li>
+            <li>KB금융그룹, LG전자, 현대중공업그룹, 농심, NH농협 등 <strong>6년 연속 만족도 9.5/10</strong>, 3년 연속 단독 계약 수주, 사내 평가우수자 4회 달성.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="timeline-subhead">인턴</h3>
+      <div class="timeline timeline-intern">
+        <div class="timeline-item">
+          <div class="timeline-period">2011.06 – 2011.12</div>
+          <h3 class="timeline-org">서울과학종합대학원(aSSIST) · 교육운영 인턴</h3>
+          <p class="timeline-note">수료 평가 9.8/10</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-period">2011.03 – 2011.06</div>
+          <h3 class="timeline-org">현대건설 인재개발원 · 교육운영 인턴</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 역량 -->
+    <section class="tab-panel" id="panel-competencies" role="tabpanel" aria-labelledby="tab-competencies" hidden>
+      <h2 class="print-only-heading">역량</h2>
+      <div class="competency-grid">
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">임원·핵심인재 교육 설계</h3>
+            <p class="competency-desc">직급과 현업 과제에 맞춰 교육 니즈를 분석하고, 강의 이후 실무에 바로 적용할 수 있는 맞춤·실습형 커리큘럼을 자체 설계해 왔습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">커리큘럼 자체 설계</span>
+            <span class="tag">액션러닝</span>
+            <span class="tag">임원 코칭</span>
+          </div>
+        </div>
+
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">현업 애로사항 진단과 개선(교육)</h3>
+            <p class="competency-desc">구성원의 업무일지를 직접 분석해 반복되는 비효율을 찾아내고, 사내 양식과 경영진 피드백을 학습시킨 AI 도구를 만들어 본부·팀별 실습 교육으로 안착시켰습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">업무일지 분석</span>
+            <span class="tag">맞춤형 GPTs 구축</span>
+            <span class="tag">업무 프로세스 진단</span>
+          </div>
+        </div>
+
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">조직문화·온보딩 설계</h3>
+            <p class="competency-desc">부서·직급을 섞은 실전 과제 트랙과 현업 리더 고문 제도, 월례회의 진척 공유를 결합해 신규 입사자가 자연스럽게 일하는 방식을 익히는 온보딩 구조를 만들었습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">실전 과제형 온보딩</span>
+            <span class="tag">사내 커뮤니케이션</span>
+            <span class="tag">상시 제도화</span>
+          </div>
+        </div>
+
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">성과관리·KPI 정렬</h3>
+            <p class="competency-desc">선별 매트릭스와 실무자·관리자 이원화 스코어보드를 설계하고, 전 본부 사업계획 워크숍을 퍼실리테이션해 실행 목표를 인사평가와 연결해 왔습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">가중목(WIG) 설계</span>
+            <span class="tag">워크숍 퍼실리테이션</span>
+            <span class="tag">인사평가 연계</span>
+          </div>
+        </div>
+
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">경영진 커뮤니케이션</h3>
+            <p class="competency-desc">월간 경영실적 취합과 예산 조정, 대표이사 보좌, 임원·팀장 회의 배석을 거치며 경영진 결정의 배경과 뜻을 현업에 풀어 전달하는 역할을 해왔습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">경영실적·예산 조정</span>
+            <span class="tag">대표이사 보좌</span>
+            <span class="tag">임원회의 조율</span>
+          </div>
+        </div>
+
+        <div class="competency-card">
+          <div>
+            <h3 class="competency-title">채용·HR 운영</h3>
+            <p class="competency-desc">채용 공고로 채우기 어려운 직군은 학교·학과 협약과 직접 소싱으로 돌파했고, 외주 위탁이던 복수 사업장 급여·4대보험 체계를 사내 직접 운영으로 전환해 왔습니다.</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">직접 소싱</span>
+            <span class="tag">복수 사업장 급여</span>
+            <span class="tag">법정·직무교육</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 프로젝트 (5개 카드) -->
+    <section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+      <h2 class="print-only-heading">프로젝트</h2>
+      <div class="project-list">
+        <!-- 카드 1: 보고서 GPTs (기본 펼침) -->
+        <article class="project-card is-open">
+          <div class="project-trigger" role="button" tabindex="0" aria-expanded="true" aria-controls="proj-body-1" id="proj-btn-1">
+            <span class="project-title-wrap">
+              <span class="project-kicker">프로젝트 01 · 지평주조 · 사내 교육</span>
+              <span class="project-title">보고서 작성 비효율을 발견해 교육으로 정착시킨 사례</span>
+            </span>
+            <span class="project-icon" aria-hidden="true">−</span>
+          </div>
+          <div class="project-collapse" id="proj-body-1" role="region" aria-labelledby="proj-btn-1">
+            <div class="project-collapse-inner">
+              <div class="project-body">
+                <div class="project-detail-list">
+                  <div class="project-detail-item">
+                    <span class="detail-label">배경</span>
+                    <span class="detail-text">"루틴 업무에 밀려 핵심 과제에 집중할 시간이 없다"는 구성원들의 고충을 데이터로 확인하려고 직원 업무일지를 직접 수거해 분석했습니다. 그 결과, 부서 공통의 가장 큰 걸림돌이 보고서 초안 작성에 있음을 확인했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">한 일</span>
+                    <span class="detail-text">경영진 주요 피드백과 사내 우수 보고서 양식을 학습시킨 보고서 작성 GPTs를 직접 구축하고, 보고서 구성법부터 AI 초안 작성·보완 실습까지 포함한 본부·팀별 3차시 교육을 설계해 운영했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">결과</span>
+                    <span class="detail-text">전사 보고서 초안 작성 시간을 <strong>건당 약 1시간 단축</strong>해, 보고가 몰리는 주간에도 실무자들이 핵심 과제 실행에 시간을 쓸 수 있게 됐습니다.</span>
+                  </div>
+                </div>
+                <div class="badge-row">
+                  <span class="badge">업무일지 기반 진단</span>
+                  <span class="badge">보고서 GPTs 직접 구축</span>
+                  <span class="badge">본부·팀별 3차시 교육</span>
+                  <span class="badge">초안 작성 건당 약 1시간 단축</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2: 지평 CA -->
+        <article class="project-card">
+          <div class="project-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="proj-body-2" id="proj-btn-2">
+            <span class="project-title-wrap">
+              <span class="project-kicker">프로젝트 02 · 지평주조 · 온보딩 및 조직문화</span>
+              <span class="project-title">경력직 협업 단절을 실전 과제로 푼 온보딩, 지평 CA</span>
+            </span>
+            <span class="project-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="project-collapse" id="proj-body-2" role="region" aria-labelledby="proj-btn-2">
+            <div class="project-collapse-inner">
+              <div class="project-body">
+                <div class="project-detail-list">
+                  <div class="project-detail-item">
+                    <span class="detail-label">배경</span>
+                    <span class="detail-text">지평주조는 100% 경력직만 채용합니다. 각자 다른 조직에서 온 사람들이 모이다 보니, 신규 입사자가 회사의 일하는 방식을 파악하기도 전에 업무에 투입되고, 부서 간 접점이 생기기 어려운 구조였습니다. 현장에서 자연스럽게 녹아들 수 있는 온보딩이 필요했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">한 일</span>
+                    <span class="detail-text">부서와 직급을 섞어 팀을 꾸리고, 각 팀에 4개 트랙[신제품 개발(특주·막걸리 아이스크림·골프장 제품), 데이터 분석, 유튜브 기획, 독서·토론]의 실제 사내 과제를 맡겼습니다. 현업 본부장을 고문으로 배치하고, 전사 월례회의에 진척 공유·피드백 세션을 넣어 최종 발표회까지 운영했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">결과</span>
+                    <span class="detail-text">참여자 전원(27명) 설문에서 <strong>77.7%</strong>가 '타 부서와 소통이 수월해졌다'고 답했고, <strong>65%</strong>가 '회사 일하는 방식을 이해했다'고 응답했습니다. 1위(아이스크림)·2위(막걸리) 과제는 실제 프로토타입 제작으로 이어졌고, 프로그램은 신규 경력직 상시 온보딩으로 정착됐습니다.</span>
+                  </div>
+                </div>
+                <div class="badge-row">
+                  <span class="badge">4개 실전 트랙</span>
+                  <span class="badge">소통 수월 응답 77.7%</span>
+                  <span class="badge">일하는 방식 이해 65%</span>
+                  <span class="badge">프로토타입 제작 2건</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3: aSSIST 임원·핵심인재 및 DT 교육 통합 -->
+        <article class="project-card">
+          <div class="project-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="proj-body-3" id="proj-btn-3">
+            <span class="project-title-wrap">
+              <span class="project-kicker">프로젝트 03 · aSSIST · 임원·핵심인재 및 DT 교육</span>
+              <span class="project-title">현업 적용 중심 맞춤·실습형 임원·핵심인재 및 DT 교육</span>
+            </span>
+            <span class="project-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="project-collapse" id="proj-body-3" role="region" aria-labelledby="proj-btn-3">
+            <div class="project-collapse-inner">
+              <div class="project-body">
+                <div class="project-detail-list">
+                  <div class="project-detail-item">
+                    <span class="detail-label">한 일</span>
+                    <span class="detail-text">KB손해보험 핵심인재 1기(40명)에서 3기까지 연속 수주한 뒤, 미래경영자 과정으로 확대해 전 계열사 예비임원 200명 이상 규모로 운영했습니다. 현대중공업그룹 신임임원, 농심 임원(커리큘럼 70% 자체 설계) 과정과 함께 LG전자 R&amp;D 파이썬·머신러닝 액션러닝, 임원 AI Coaching, NH농협 DT Academy 등 기업 맞춤형 리더십·DT 과정을 기획해 운영했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">결과</span>
+                    <span class="detail-text"><strong>6년 연속 담당 과정 만족도 평균 9.5/10</strong>을 기록했습니다. 3년 연속 경쟁 PT 없이 단독 계약을 진행했고, 주요 고객사 3년 이상 연속 수주와 사내 평가우수자 4회 선정으로 이어졌습니다.</span>
+                  </div>
+                </div>
+                <div class="badge-row">
+                  <span class="badge">6년 연속 만족도 9.5/10</span>
+                  <span class="badge">3년 연속 단독 계약</span>
+                  <span class="badge">LG·NH농협 DT 교육</span>
+                  <span class="badge">사내 평가 우수 4회</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 4: 가중목 & KPI 정렬 -->
+        <article class="project-card">
+          <div class="project-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="proj-body-4" id="proj-btn-4">
+            <span class="project-title-wrap">
+              <span class="project-kicker">프로젝트 04 · 지평주조 · 성과관리</span>
+              <span class="project-title">전사 성과관리 체계(가중목) 도입 및 5개 본부 KPI 정렬</span>
+            </span>
+            <span class="project-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="project-collapse" id="proj-body-4" role="region" aria-labelledby="proj-btn-4">
+            <div class="project-collapse-inner">
+              <div class="project-body">
+                <div class="project-detail-list">
+                  <div class="project-detail-item">
+                    <span class="detail-label">배경</span>
+                    <span class="detail-text">2022년 OKR 도입이 조직에 안착하지 못한 상황에서, 실무 환경에 맞는 실행 중심의 성과관리 도구가 필요했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">한 일</span>
+                    <span class="detail-text">'가중목(WIG)'을 전사 실행 도구로 도입하고, 영향력(재무·조직 기여도)과 적시성(분기 내 시급성) 4사분면 선별 기준을 세웠습니다. 실무자용과 관리자용 스코어보드를 나누어 운영하고, 주간 회의에 배석해 부서 간 목표를 조율했으며 전 본부(영업·마케팅·연구소·생산·경영전략) 사업계획 워크숍을 2회 퍼실리테이션했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">결과</span>
+                    <span class="detail-text">전 직원에게 도입을 마친 뒤 2026년 1분기 전사 가중목 목표 대비 <strong>달성률 90% 이상</strong>을 기록했습니다. 가중목은 인사평가의 '실행 과정' 평가 도구로 공식 반영됐고, 5개 본부 KPI 정렬을 마쳤습니다.</span>
+                  </div>
+                </div>
+                <div class="badge-row">
+                  <span class="badge">전사 가중목 목표 대비 90%+</span>
+                  <span class="badge">인사평가 공식 반영</span>
+                  <span class="badge">5개 본부 KPI 정렬</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 5: 채용 소싱 & 급여·노무 내재화 -->
+        <article class="project-card">
+          <div class="project-trigger" role="button" tabindex="0" aria-expanded="false" aria-controls="proj-body-5" id="proj-btn-5">
+            <span class="project-title-wrap">
+              <span class="project-kicker">프로젝트 05 · 지평주조 · 인사 운영</span>
+              <span class="project-title">희소 직군 직접 소싱 및 여러 사업장 급여·노무 내재화</span>
+            </span>
+            <span class="project-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="project-collapse" id="proj-body-5" role="region" aria-labelledby="proj-btn-5">
+            <div class="project-collapse-inner">
+              <div class="project-body">
+                <div class="project-detail-list">
+                  <div class="project-detail-item">
+                    <span class="detail-label">배경</span>
+                    <span class="detail-text">R&amp;D·주류 마케팅처럼 지원자 모수가 적은 직군은 채용 공고만으로 충원이 어려웠고, 외주 위탁 중이던 여러 사업장의 급여 업무도 사내 직접 운영으로 돌릴 필요가 있었습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">한 일</span>
+                    <span class="detail-text">지원자가 밀집한 학교·학과와 채용 협약을 맺고, 적합한 인재를 직접 찾아 제안하는 소싱 방식을 도입했습니다. 여러 사업장의 데이터를 통합 정리해 사업장별 세금과 4대보험 체계를 사내 직접 운영으로 전환했습니다.</span>
+                  </div>
+                  <div class="project-detail-item">
+                    <span class="detail-label">결과</span>
+                    <span class="detail-text">채용이 쉽지 않던 희소 직군 충원을 마쳤고, 복수 사업장의 급여·노무 체계를 사내 자체 운영으로 안정화했습니다.</span>
+                  </div>
+                </div>
+                <div class="badge-row">
+                  <span class="badge">희소 직군 직접 소싱</span>
+                  <span class="badge">복수 사업장 급여·노무 내재화</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. 연락 -->
+    <footer class="contact-section">
+      <div>
+        <div class="contact-label">CONTACT</div>
+        <a class="contact-email" href="mailto:yeonji.song@kakao.com">yeonji.song@kakao.com</a>
+      </div>
+      <a class="btn-print" id="btn-save-pdf" href="./송연지_포트폴리오.pdf" download="송연지_포트폴리오.pdf">PDF로 저장</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. 탭 전환 (부드러운 페이드 + ARIA 상태 관리)
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function activateTab(targetBtn) {
+        const targetId = targetBtn.getAttribute('aria-controls');
+
+        tabButtons.forEach((btn) => {
+          const isSelected = btn === targetBtn;
+          btn.setAttribute('aria-selected', String(isSelected));
+          btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === targetId) {
+            panel.hidden = false;
+            panel.classList.add('is-active');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                panel.classList.add('is-visible');
+              });
+            });
+          } else {
+            panel.classList.remove('is-visible', 'is-active');
+            panel.hidden = true;
+          }
+        });
+      }
+
+      tabButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => activateTab(btn));
+
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const nextIndex = (index + dir + tabButtons.length) % tabButtons.length;
+            tabButtons[nextIndex].focus();
+            activateTab(tabButtons[nextIndex]);
+          }
+        });
+      });
+
+      // 2. 프로젝트 카드 아코디언 (높이 애니메이션 + '+' ↔ '−' 전환)
+      const projectTriggers = document.querySelectorAll('.project-trigger');
+
+      projectTriggers.forEach((trigger) => {
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger.click();
+          }
+        });
+
+        trigger.addEventListener('click', () => {
+          const card = trigger.closest('.project-card');
+          const icon = trigger.querySelector('.project-icon');
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+          const nextState = !isExpanded;
+
+          trigger.setAttribute('aria-expanded', String(nextState));
+          card.classList.toggle('is-open', nextState);
+          icon.textContent = nextState ? '−' : '+';
+        });
+      });
+
+      // 3. 히어로 핵심 숫자 카운트업 + 인쇄 직전 최종값 고정
+      const counters = document.querySelectorAll('.count-up');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const activeAnimations = new Map();
+
+      function setFinalCounterValues() {
+        counters.forEach((el) => {
+          const rafId = activeAnimations.get(el);
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            activeAnimations.delete(el);
+          }
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          el.textContent = target.toFixed(decimals);
+        });
+      }
+
+      function animateCounter(el) {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+
+        if (prefersReducedMotion) {
+          el.textContent = target.toFixed(decimals);
+          return;
+        }
+
+        const duration = 900;
+        const startTime = performance.now();
+
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = current.toFixed(decimals);
+
+          if (progress < 1) {
+            const id = requestAnimationFrame(update);
+            activeAnimations.set(el, id);
+          } else {
+            el.textContent = target.toFixed(decimals);
+            activeAnimations.delete(el);
+          }
+        }
+
+        const id = requestAnimationFrame(update);
+        activeAnimations.set(el, id);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        counters.forEach((el) => observer.observe(el));
+      } else {
+        counters.forEach(animateCounter);
+      }
+
+      // 4. 인쇄 전 숫자 고정 및 PDF 404 방지 폴백
+      window.addEventListener('beforeprint', setFinalCounterValues);
+
+      const pdfBtn = document.getElementById('btn-save-pdf');
+      if (pdfBtn) {
+        pdfBtn.addEventListener('click', async (e) => {
+          if (window.location.protocol === 'file:') {
+            e.preventDefault();
+            setFinalCounterValues();
+            window.print();
+            return;
+          }
+          e.preventDefault();
+          try {
+            const res = await fetch(pdfBtn.getAttribute('href'), { method: 'HEAD' });
+            if (res.ok) {
+              const a = document.createElement('a');
+              a.href = pdfBtn.getAttribute('href');
+              a.download = pdfBtn.getAttribute('download') || '송연지_포트폴리오.pdf';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            } else {
+              setFinalCounterValues();
+              window.print();
+            }
+          } catch (_) {
+            setFinalCounterValues();
+            window.print();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
